@@ -67,7 +67,7 @@ export function createRace(trackDef, difficulty, seed = 1234567) {
       idx: p.idx, lateral: lane, arc: track.samples[p.idx].arc,
       progress: track.samples[p.idx].arc - track.length,
       lap: 1, place: i + 1, finished: false, finishTime: 0,
-      item: null, roulette: 0, spin: 0, shield: 0, boost: 0,
+      item: null, roulette: 0, spin: 0, grace: 0, shield: 0, boost: 0,
       golden: 0, drifting: 0, driftCharge: 0, offroad: false,
       lapStart: 0, lastLap: 0, bestLap: 0, padCooldown: 0, itemCooldown: 2 + rng() * 4,
       ai: {
@@ -172,7 +172,9 @@ function useItem(state, kart, events) {
 }
 
 function spinOut(state, kart, events, why) {
-  if (kart.golden > 0 || kart.spin > 0 || kart.finished) return false;
+  // Brief post-hit grace stops chain spin-outs (comet into peel into
+  // golden contact) from locking a kart out of the race entirely.
+  if (kart.golden > 0 || kart.spin > 0 || kart.grace > 0 || kart.finished) return false;
   if (kart.shield > 0) {
     kart.shield = 0;
     events.push({ type: "shieldPop", kart });
@@ -181,6 +183,7 @@ function spinOut(state, kart, events, why) {
     return true;
   }
   kart.spin = 1.15;
+  kart.grace = 2.4; // spin duration plus ~1.25s to get rolling again
   kart.boost = 0;
   kart.driftCharge = 0;
   events.push({ type: "hit", kart, why });
@@ -278,6 +281,7 @@ function stepKart(state, kart, input, dt, events) {
       { colors: kart.golden > 0 ? ["#ffd23f", "#fff3b0"] : ["#ff9f1c", "#4cc9f0", "#ffffff"],
         speed: 30, vx: -kart.vx * 0.55, vy: -kart.vy * 0.55, life: 0.32, size: 7 });
   }
+  if (kart.grace > 0) kart.grace -= dt;
   if (kart.shield > 0) kart.shield -= dt;
   if (kart.golden > 0) kart.golden -= dt;
   if (kart.padCooldown > 0) kart.padCooldown -= dt;
