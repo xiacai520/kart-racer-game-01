@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turbo Lantern Grand Prix — a kart racer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="1280" height="800"></canvas>
+  <div id="touch" aria-hidden="true">
+    <div class="pad left">
+      <button data-k="left" title="Steer left">&#9664;</button>
+      <button data-k="right" title="Steer right">&#9654;</button>
+    </div>
+    <div class="pad right">
+      <button data-k="item" title="Use item">ITEM</button>
+      <button data-k="drift" title="Drift">DRIFT</button>
+      <button data-k="down" title="Brake / reverse">BRAKE</button>
+      <button data-k="up" class="gas" title="Accelerate">GAS</button>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

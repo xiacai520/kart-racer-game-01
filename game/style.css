@@ -1,0 +1,36 @@
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  background: #10131f;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  overflow: hidden;
+}
+#stage {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(1200px 700px at 50% 30%, #232a4a 0%, #10131f 70%);
+}
+canvas#game {
+  width: min(100vw, calc(100vh * 1.6));
+  height: min(100vh, calc(100vw / 1.6));
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  background: #79b657;
+}
+#touch {
+  position: fixed; left: 0; right: 0; bottom: 14px;
+  display: none; justify-content: space-between;
+  padding: 0 18px; pointer-events: none;
+}
+#touch .pad { display: flex; gap: 10px; pointer-events: auto; }
+#touch button {
+  min-width: 64px; height: 64px; padding: 0 14px;
+  border-radius: 16px; border: 2px solid rgba(255,255,255,0.5);
+  background: rgba(16, 19, 31, 0.55); color: #fff;
+  font: 700 15px "Trebuchet MS", system-ui, sans-serif;
+  cursor: pointer; touch-action: none; user-select: none;
+}
+#touch button.gas { background: rgba(38, 140, 66, 0.75); }
+#touch button.on { background: rgba(255, 190, 60, 0.85); color: #231a05; }
+@media (pointer: coarse) { #touch { display: flex; } }
